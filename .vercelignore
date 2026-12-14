@@ -1,0 +1,7 @@
+*.php
+vendor/
+uploads/
+PHPMailer-master/
+Images/
+composer.*
+dist/

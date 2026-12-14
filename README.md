@@ -1,109 +1,43 @@
+<div align="center">
 
-#  SPICE WORLD - Wholesale Spice System
+![Spice World](assets/banner.svg)
 
-A real-world deployed web application designed for a client to manage their wholesale spice business. The system is branded as **SPICE WORLD** and built to optimize client management, order processing, invoicing, and customer interaction.
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-102e26?style=for-the-badge&logo=vercel)](https://spice-world-lk.vercel.app)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-52669B?style=for-the-badge&logo=php&logoColor=white)
+![Oracle](https://img.shields.io/badge/Oracle-C74634?style=for-the-badge)
 
+**Browse eight product categories from a Sri Lankan wholesaler and request a quote by email.**
 
-![Screenshot](https://raw.githubusercontent.com/AmjadAzward/Spice-World/main/Images/Screenshot%202025-06-18%20161107.png)
+[Visit the shop](https://spice-world-lk.vercel.app/shop.html) · [Run locally](#run-locally) · [Deployment](#deployment)
 
-![Screenshot](https://raw.githubusercontent.com/AmjadAzward/Spice-World/main/Images/Screenshot%202025-06-18%20161121.png)
+</div>
 
-![Screenshot](https://raw.githubusercontent.com/AmjadAzward/Spice-World/main/Images/Screenshot%202025-06-18%20161139.png)
+## Overview
 
----
+| Version | Features |
+| --- | --- |
+| [Public storefront](https://spice-world-lk.vercel.app) | Filter the catalog, view product photos and open an email inquiry for current prices and availability. |
+| Original PHP application | Customer accounts, inventory management, reports, printable invoices and PHPMailer notifications. These services require a separate backend. |
 
-##  Features
+## Run locally
 
--  Invoice generation with download option
--  Email notifications using **PHP Mailer**  
-  - Used for **password recovery (Forgot Password)**  
-  - Used for **inquiry response system**
--  Customer location access (for delivery optimization)
--  Admin and customer login system
--  User account creation, profile updates
--  Product listing, stock tracking, and order history
--  SEO-optimized for better search visibility
--  **Mobile-responsive interface**
--  Dashboard with order and client summaries
+The storefront needs Node.js 18 or later and Python 3. From the repository root, run
 
----
+```sh
+node build.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
 
-##  Tech Stack
+Open [localhost:8080](http://127.0.0.1:8080). Rebuild after editing the source files.
 
-- **Frontend**: HTML, CSS, JavaScript  
-- **Backend**: PHP  
-- **Database**: Oracle  
-- **Email System**: PHP Mailer  
-- **Location**: Google Maps API (Geolocation services)
+## Deployment
 
----
+Vercel runs `node build.mjs` and publishes only `dist/`. The build uses the product list in `build.mjs` and photos in `assets/img/`. It excludes account pages, PHP scripts and uploaded files.
 
-##  Setup Instructions
+The original application requires PHP with OCI8, an Oracle database with the client schema, and SMTP credentials. The repository contains no database export. Replace embedded credentials before running that backend.
 
-###  Prerequisites
+## Usage
 
-- [XAMPP](https://www.apachefriends.org/index.html) (or WAMP) for local PHP server  
-- [Oracle Database](https://www.oracle.com/database/technologies/) with SQL Developer  
-- [PHP Mailer](https://github.com/PHPMailer/PHPMailer)
-
----
-
-1. **Clone or Download the Project**
-   
-
-2. **Place Files in Web Directory**
-
-   * Move the project folder into:
-
-     ```
-     C:\xampp\htdocs\
-     ```
-
-3. **Start Services**
-
-   * Open **XAMPP** and start **Apache**
-   * Ensure **Oracle DB** is running and accessible
-
-4. **Import the Database**
-
-   * Use **Oracle SQL Developer** to run the provided `.sql` file (or create tables as per schema in your report)
-
-5. **Configure Database and Mail**
-
-   * In `config.php`, set your Oracle connection details:
-
-     ```php
-     $host = 'your_host';
-     $port = 'your_port';
-     $service_name = 'your_service_name';
-     $username = 'your_db_username';
-     $password = 'your_db_password';
-     ```
-
-   * In the PHP Mailer scripts, configure your SMTP:
-
-     ```php
-     $mail->Host = 'smtp.example.com';
-     $mail->Username = 'your_email@example.com';
-     $mail->Password = 'your_email_password';
-     ```
-
-6. **Access the Web App**
-   Open your browser and navigate to:
-
-   ```
-   http://localhost/Wholesale-Spice-System/
-   ```
-
----
-
-##  Notes
-
-* For **email functions**, ensure SMTP credentials are valid (use Gmail app passwords or enable access for less secure apps).
-* Refer to the **project report** for complete hardware/software integration and logical flow descriptions.
-
----
-
-##  License
-
-Developed as a client project. Use is restricted to the intended client organization and not licensed for public redistribution.
+Developed for Spice World. Use is restricted to the client organization. Public redistribution is not licensed.

@@ -1,8 +1,11 @@
+const priceLabel = product => product.price == null ? 'Request a wholesale quote' : `Price: Rs ${Number(product.price).toFixed(2)}`;
+const stockLabel = product => product.stock == null ? 'Contact us for availability' : `In stock: ${product.stock} kg`;
+
 document.addEventListener("DOMContentLoaded", () => {
     createModalStructure();
 
     // Fetch product data from the server
-    fetch('User-products.php')
+    fetch(document.querySelector('script[data-catalog]')?.dataset.catalog || 'User-products.php')
         .then(response => response.json())
         .then(products => {
             const list = document.getElementById('product-list');
@@ -48,8 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
                         <p class="product-name">${product.name}<p>
                         <p class="product-category">Category: ${product.category}</p>
-                        <p class="product-price">Price: Rs ${Number(product.price).toFixed(2)}</p>
-                        <p class="product-stock">In stock: ${product.stock} kg</p>
+                        <p class="product-price">${priceLabel(product)}</p>
+                        <p class="product-stock">${stockLabel(product)}</p>
                         <button class="card-inquire-btn" onclick="window.location.href='contact.html'; event.stopPropagation();">Inquire</button>
                     `;
 
@@ -329,8 +332,8 @@ function openModal(product) {
 
     document.getElementById("modal-name").textContent = product.name;
     document.getElementById("modal-category").textContent = `Category: ${product.category}`;
-    document.getElementById("modal-price").textContent = `Price: Rs ${Number(product.price).toFixed(2)}`;
-    document.getElementById("modal-stock").textContent = `In Stock: ${product.stock} kg `;
+    document.getElementById("modal-price").textContent = priceLabel(product);
+    document.getElementById("modal-stock").textContent = stockLabel(product);
     document.getElementById("modal-inquire").onclick = () => window.location.href = 'contact.html';
 
     slidesContainer.innerHTML = '';
